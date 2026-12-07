@@ -42,7 +42,10 @@ neither design ships the other's markup.
 
 **C** — `home`, `lpc`, `lpc-dli`, `lpc-dki`, `bing-lpc`.
 
-**D** — `lpd`, `lpd-dli`, `lpd-dki`, `bing-lpd`. Same content, reworked:
+**D** — `lpd`, `lpd-green-2`, `lpd-navy`, `lpd-dli`, `lpd-dki`, `bing-lpd`.
+(`lpd-green-2` and `lpd-navy` are exact copies of `lpd` that post to their own
+FormReactors, set per variant with `frt` / `key` in `VARIANTS`; same field
+names.) Same content, reworked:
 
 - Hero is two columns: the copy with six selling points, and a card on the
   right carrying the Joint Commission seal, the Google rating and the

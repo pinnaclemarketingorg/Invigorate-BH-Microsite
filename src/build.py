@@ -205,6 +205,25 @@ VARIANTS = [
         "desc": "Dual-diagnosis addiction treatment with same-day admissions. "
                 "Detox, residential and outpatient care. Call (888) 891-2240.",
     },
+    # lpd clones: same page, each posting to its own FormReactor (same fields).
+    {
+        "id": "lpd-green-2", "slug": "lpd-green-2", "label": "lpd-green-2",
+        "phone": "8888912240", "dyn": "none", "design": "d",
+        "frt": "FRT472ABB2C5B9B141AA1D47C9406B929132BEA31859D39CAB7912075044C9ADFCB",
+        "key": "CwMy2TQhlCK-oM25artH63bEmQbbFpwS19VnbgiABtOPycG1",
+        "title": "Invigorate Behavioral Health",
+        "desc": "Dual-diagnosis addiction treatment with same-day admissions. "
+                "Detox, residential and outpatient care. Call (888) 891-2240.",
+    },
+    {
+        "id": "lpd-navy", "slug": "lpd-navy", "label": "lpd-navy",
+        "phone": "8888912240", "dyn": "none", "design": "d",
+        "frt": "FRT472ABB2C5B9B141AA1D47C9406B929132BEA31859D39CAB74523B64111D26354",
+        "key": "OzryPW2DolnRSJosnTR3Iwac_V6Hb2HFgEr8B1QFpWCq6Ew2",
+        "title": "Invigorate Behavioral Health",
+        "desc": "Dual-diagnosis addiction treatment with same-day admissions. "
+                "Detox, residential and outpatient care. Call (888) 891-2240.",
+    },
     {
         "id": "lpd-dli", "slug": "lpd-dli", "label": "lpd-dli",
         "phone": "8888912240", "dyn": "dli", "design": "d",
@@ -786,8 +805,9 @@ def render(base, v, preview):
     html = html.replace("__DYN_MODE__", v["dyn"])
     html = html.replace("__PHONE_RAW__", v["phone"])
     html = html.replace("__PHONE_DISPLAY__", pretty_phone(v["phone"]))
-    html = html.replace("__CTM_FRT__", CTM_FRT)
-    html = html.replace("__CTM_KEY__", CTM_KEY)
+    # a variant may post to its own FormReactor; same field names either way
+    html = html.replace("__CTM_FRT__", v.get("frt", CTM_FRT))
+    html = html.replace("__CTM_KEY__", v.get("key", CTM_KEY))
     html = html.replace("__CTM_TAG__", "" if preview else CTM_TAG)
     if preview:
         html = html.replace("__VARIANT_LINKS__", variant_links(v["id"]))
